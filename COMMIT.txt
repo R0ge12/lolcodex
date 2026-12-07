@@ -1,0 +1,11 @@
+COMO ENVIAR PARA O GITHUB (dentro da pasta do repositório clonado)
+
+  git pull origin main
+  git add .
+  git status          # confira: .env e node_modules NÃO podem aparecer
+  git commit -m "Novo frontend com ícones Flaticon e modo demonstração"
+  git push origin main
+
+Obs.: index.html na RAIZ = site publicado no GitHub Pages.
+      site/index.html    = a mesma página, usada pelo servidor Node (npm start).
+      Ao alterar o frontend, atualize as DUAS cópias.

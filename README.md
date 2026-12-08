@@ -34,17 +34,3 @@ Um único arquivo, `site/index.html` (HTML + CSS + JS embutidos), com site públ
 - **Modo demonstração:** se a API não responder (ex.: GitHub Pages), o próprio frontend usa os dados de exemplo no navegador (localStorage), com CRUD funcional. Serve só como vitrine; a nota vale pelo sistema com API + MySQL.
 - **GitHub Pages:** publique `index.html` na raiz do repositório (ou na pasta `/docs`). Para apontar para uma API hospedada, altere `API_BASE` no topo do script.
 
-## Ícones
-Biblioteca **Uicons (Flaticon)**, carregada por CDN no `<head>`; a atribuição "Uicons by Flaticon" está no rodapé (exigida pela licença). Se um ícone não existir ou a CDN falhar, o código troca automaticamente por um emoji.
-
-## Estrutura (camadas)
-- `api/src/models/index.js` — tabelas e relacionamentos
-- `api/src/controllers/` — lógica (`crudController.js` gera o CRUD; um controller por entidade)
-- `api/src/routes/index.js` — rotas + proteção JWT · `api/seed.js` — dados de exemplo · `site/index.html` — frontend
-
-## Roteiro para a defesa
-- Onde as FKs são criadas? → `hasMany/belongsTo` em `models/index.js`.
-- Por que apagar uma região com campeões retorna 409? → `onDelete: 'RESTRICT'` + `tratarErro`.
-- Como o PUT sabe qual registro alterar? → `req.params.id` + `findByPk` (404 se não existir).
-- Como o token protege as rotas? → `authMiddleware` valida o JWT antes do controller.
-- Como o select de região é preenchido no formulário? → `fetch('/regioes')` em `montarFormulario()` (admin.js).
